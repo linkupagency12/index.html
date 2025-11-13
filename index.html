@@ -691,68 +691,62 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-heading">Contact Us</h2>
-      <p class="section-subtitle">
-        Ready to LinkUp? Tell us who you are and what you’re looking for, and we’ll get back to you.
-      </p>
+<section id="contact">
+  <div class="container">
+    <h2 class="section-heading">Contact Us</h2>
+    <p class="section-subtitle">
+      Ready to LinkUp? Tell us who you are and what you’re looking for, and we’ll get back to you.
+    </p>
 
-      <div class="contact-grid">
-        <div>
-          <form>
-            <div>
-              <label for="name">Name</label>
-              <input id="name" type="text" placeholder="Your name" />
-            </div>
-            <div>
-              <label for="role">I am a...</label>
-              <input id="role" type="text" placeholder="Creator, brand, or agency" />
-            </div>
-            <div>
-              <label for="handle">Handle / Brand</label>
-              <input id="handle" type="text" placeholder="@username or brand name" />
-            </div>
-            <div>
-              <label for="message">What are you looking for?</label>
-              <textarea id="message" placeholder="Tell us about your niche, audience, or campaign idea"></textarea>
-            </div>
-            <button type="button" class="btn btn-primary">
-              Send (copy & email to linkupagency12@gmail.com)
-            </button>
-          </form>
-        </div>
+    <div class="contact-grid">
+      <div>
+        <!-- Netlify working form -->
+        <form name="contact" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="contact" />
 
-        <div class="contact-meta">
-          <p><strong>Direct email</strong></p>
-          <p style="margin-bottom:0.6rem;">
-            📩 <strong>linkupagency12@gmail.com</strong>
-          </p>
-          <p>
-            When you email us, include:
-          </p>
-          <ul class="list" style="margin-top:0.4rem;">
-            <li><span>•</span> Whether you’re a creator or a brand.</li>
-            <li><span>•</span> Your social handle or website.</li>
-            <li><span>•</span> Your niche + what you’d like to work on.</li>
-          </ul>
-          <p style="margin-top:0.7rem;">
-            We’ll review your info and respond with next steps and potential matches.
-          </p>
-        </div>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+
+          <div>
+            <label for="role">I am a...</label>
+            <input id="role" name="role" type="text" placeholder="Creator, brand, or agency" required />
+          </div>
+
+          <div>
+            <label for="handle">Handle / Brand</label>
+            <input id="handle" name="handle" type="text" placeholder="@username or brand name" required />
+          </div>
+
+          <div>
+            <label for="message">What are you looking for?</label>
+            <textarea id="message" name="message" placeholder="Tell us about your niche, audience, or campaign idea" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Send message
+          </button>
+        </form>
+      </div>
+
+      <div class="contact-meta">
+        <p><strong>Direct email</strong></p>
+        <p style="margin-bottom:0.6rem;">
+          📩 <strong>linkupagency12@gmail.com</strong>
+        </p>
+        <p>
+          When you email us, include:
+        </p>
+        <ul class="list" style="margin-top:0.4rem;">
+          <li><span>•</span> Whether you’re a creator or a brand.</li>
+          <li><span>•</span> Your social handle or website.</li>
+          <li><span>•</span> Your niche + what you’d like to work on.</li>
+        </ul>
+        <p style="margin-top:0.7rem;">
+          We’ll review your info and respond with next steps and potential matches.
+        </p>
       </div>
     </div>
-  </section>
-</main>
-
-<footer>
-  © <span id="year"></span> LinkUp Agency. All rights reserved.
-</footer>
-
-<script>
-  // set year automatically
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
-</body>
-</html>
+  </div>
+</section>

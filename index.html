@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LinkUp Agency – Connecting Brands & Creators</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LinkUp Agency connects small brands with rising creators for authentic collaborations." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-soft: #f7f0dd;
+      --bg: #ffffff;
+      --text: #181818;
+      --muted: #767676;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #555;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      font-size: 0.85rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: var(--gold-soft);
+      color: #7c5a08;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.75rem 1.6rem;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 14px 35px rgba(177, 132, 30, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 45px rgba(177, 132, 30, 0.3);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-soft);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-card {
+      border-radius: 1.5rem;
+      border: 1px solid #f2ead7;
+      background: #fff;
+      padding: 1.4rem 1.6rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-pill {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: #faf7ee;
+      color: #7c5a08;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat {
+      border-radius: 1rem;
+      background: #fafafa;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 3.2rem 0;
+      border-top: 1px solid #f3f3f3;
+    }
+
+    .section-heading {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.7rem;
+    }
+
+    /* ABOUT + MISSION */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 2.6rem;
+      align-items: start;
+    }
+
+    .card-soft {
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.5rem;
+      background: #fff;
+      border: 1px solid #f0f0f0;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.03);
+      font-size: 0.9rem;
+    }
+
+    .pill-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #7c5a08;
+      margin-bottom: 0.6rem;
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .list li {
+      display: flex;
+      gap: 0.4rem;
+      align-items: flex-start;
+      font-size: 0.86rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .list li span {
+      color: var(--gold);
+      margin-top: 0.03rem;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step-card {
+      border-radius: 1.1rem;
+      border: 1px solid #f0f0f0;
+      background: #fff;
+      padding: 1.1rem 1.1rem 1.3rem;
+      font-size: 0.86rem;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .step-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* CREATOR / BRAND SECTIONS */
+    .highlight {
+      border-left: 3px solid var(--gold);
+      padding-left: 0.9rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+      font-size: 0.86rem;
+    }
+
+    label {
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 0.8rem;
+      border: 1px solid #e3e3e3;
+      padding: 0.65rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .contact-meta strong {
+      color: var(--gold);
+    }
+
+    footer {
+      border-top: 1px solid #f0f0f0;
+      padding: 1.7rem 0 2.2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 880px) {
+      .hero-grid,
+      .two-col,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 2.4rem;
+      }
+      .hero-card {
+        margin-top: 1rem;
+      }
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <div class="logo-mark">∞</div>
+      <span>LinkUp</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#mission">Our Mission</a>
+      <a href="#how">How It Works</a>
+      <a href="#creators">Creators</a>
+      <a href="#brands">Brands</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">
+          <span>⚡</span>
+          <span>Creator–brand collabs made simple</span>
+        </div>
+        <h1>
+          The bridge between <span>brands</span> and <span>creators</span>.
+        </h1>
+        <p>
+          LinkUp Agency connects small brands with rising creators for clean, authentic collaborations
+          that actually move numbers — not just likes.
+        </p>
+        <div class="hero-actions">
+          <a href="#creators" class="btn btn-primary">I’m a creator</a>
+          <a href="#brands" class="btn btn-outline">I’m a brand</a>
+        </div>
+        <p class="hero-meta">
+          📩 Email us anytime at <strong>linkupagency12@gmail.com</strong>
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <div class="hero-card-title">What LinkUp does</div>
+        <div class="hero-pill-row">
+          <div class="hero-pill">Brand–creator matching</div>
+          <div class="hero-pill">Micro-influencers (1k–50k)</div>
+          <div class="hero-pill">UGC & promo posts</div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>Fast</strong>
+            <span>Short, simple collabs with clear deliverables and timelines.</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Balanced</strong>
+            <span>We care about fair deals for both creators and brands.</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Focused</strong>
+            <span>We only work with niches and audiences that actually fit.</span>
+          </div>
+          <div class="hero-stat">
+            <strong>Human</strong>
+            <span>No spammy mass emails — every match is hand-picked.</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-heading">About Us</h2>
+      <p class="section-subtitle">
+        LinkUp is a small, online-first agency built for the modern creator world.
+        We sit in the middle and make it easier for both sides to work together.
+      </p>
+
+      <div class="two-col">
+        <div class="card-soft">
+          <div class="pill-label">For creators &amp; brands</div>
+          <p>
+            We noticed something simple: small brands want exposure, and creators
+            want opportunities — but most of the time they never find each other.
+          </p>
+          <p style="margin-top:0.6rem;">
+            LinkUp exists to fix that. We help:
+          </p>
+          <ul class="list">
+            <li><span>•</span> Creators land paid collabs that match their style.</li>
+            <li><span>•</span> Brands reach real audiences through trusted voices.</li>
+            <li><span>•</span> Both sides avoid cringe, spammy partnerships.</li>
+          </ul>
+        </div>
+
+        <div class="card-soft">
+          <div class="pill-label">What makes us different</div>
+          <ul class="list">
+            <li><span>•</span> We focus on micro-influencers — not just huge accounts.</li>
+            <li><span>•</span> Every collaboration is hand-selected, not auto-matched by a bot.</li>
+            <li><span>•</span> Clear expectations: deliverables, dates, and payment agreed up front.</li>
+            <li><span>•</span> We’re creators ourselves, so we respect your time and audience.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR MISSION -->
+  <section id="mission">
+    <div class="container">
+      <h2 class="section-heading">Our Mission</h2>
+      <p class="section-subtitle">
+        To make creator–brand partnerships feel natural, fair, and actually useful — not awkward ads nobody believes.
+      </p>
+
+      <div class="two-col">
+        <div class="card-soft">
+          <div class="pill-label">What we believe</div>
+          <p class="highlight">
+            Real influence comes from trust, not follower count.
+          </p>
+          <ul class="list">
+            <li><span>•</span> Creators should never have to promote products they don’t believe in.</li>
+            <li><span>•</span> Small brands deserve access to influencer marketing without insane budgets.</li>
+            <li><span>•</span> Audiences can tell when a collab is real — and when it’s just a paycheck.</li>
+          </ul>
+        </div>
+
+        <div class="card-soft">
+          <div class="pill-label">What we’re building</div>
+          <ul class="list">
+            <li><span>•</span> A tight network of creators who care about their community.</li>
+            <li><span>•</span> A go-to spot for brands to find the right faces for their products.</li>
+            <li><span>•</span> A smoother way to handle outreach, briefs, and deals.</li>
+          </ul>
+          <p style="margin-top:0.7rem;">
+            If that sounds like something you want to be part of, scroll down and reach out.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="container">
+      <h2 class="section-heading">How It Works</h2>
+      <p class="section-subtitle">
+        Same process for everyone — simple, transparent, and fast.
+      </p>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Say who you are</h3>
+          <p>Creator or brand? Share your niche, what you’re looking for, and your budget or rates.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>We match you</h3>
+          <p>We hand-pick potential partners from our network and send you options that actually fit.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Launch the collab</h3>
+          <p>You agree on deliverables, deadlines, and payment — then go live and track results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR CREATORS -->
+  <section id="creators">
+    <div class="container">
+      <h2 class="section-heading">For Creators</h2>
+      <p class="section-subtitle">
+        Turn your content into real opportunities without selling out your audience.
+      </p>
+
+      <div class="two-col">
+        <div class="card-soft">
+          <div class="pill-label">Why creators join LinkUp</div>
+          <ul class="list">
+            <li><span>•</span> Paid collabs with brands that actually match your content.</li>
+            <li><span>•</span> Options for UGC, shoutouts, story features, and more.</li>
+            <li><span>•</span> Help reading briefs and understanding what brands want.</li>
+            <li><span>•</span> No cost to join — we only win when you do.</li>
+          </ul>
+        </div>
+
+        <div class="card-soft">
+          <div class="pill-label">What we look for</div>
+          <ul class="list">
+            <li><span>•</span> 1k–50k followers on TikTok, Instagram, or YouTube.</li>
+            <li><span>•</span> Consistent posting and real engagement, not just random spikes.</li>
+            <li><span>•</span> A niche or vibe that brands can clearly understand.</li>
+          </ul>
+          <p style="margin-top:0.7rem;">
+            If that’s you, reach out at <strong>linkupagency12@gmail.com</strong> and tell us your handle + niche.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR BRANDS -->
+  <section id="brands">
+    <div class="container">
+      <h2 class="section-heading">For Brands</h2>
+      <p class="section-subtitle">
+        Get your products in front of the right people through creators they already trust.
+      </p>
+
+      <div class="two-col">
+        <div class="card-soft">
+          <div class="pill-label">Why brands work with us</div>
+          <ul class="list">
+            <li><span>•</span> Access to a curated roster of micro-creators across multiple niches.</li>
+            <li><span>•</span> Campaign ideas tailored to your budget and goals.</li>
+            <li><span>•</span> Less time guessing which influencers are legit.</li>
+          </ul>
+        </div>
+
+        <div class="card-soft">
+          <div class="pill-label">What we can help with</div>
+          <ul class="list">
+            <li><span>•</span> Product seeding and honest reviews.</li>
+            <li><span>•</span> Short-form promo videos and UGC for your own ads.</li>
+            <li><span>•</span> Discount-code collabs and launch pushes.</li>
+          </ul>
+          <p style="margin-top:0.7rem;">
+            Email <strong>linkupagency12@gmail.com</strong> with your brand, products, and rough budget,
+            and we’ll suggest creators that fit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-heading">Contact Us</h2>
+      <p class="section-subtitle">
+        Ready to LinkUp? Tell us who you are and what you’re looking for, and we’ll get back to you.
+      </p>
+
+      <div class="contact-grid">
+        <div>
+          <form>
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" />
+            </div>
+            <div>
+              <label for="role">I am a...</label>
+              <input id="role" type="text" placeholder="Creator, brand, or agency" />
+            </div>
+            <div>
+              <label for="handle">Handle / Brand</label>
+              <input id="handle" type="text" placeholder="@username or brand name" />
+            </div>
+            <div>
+              <label for="message">What are you looking for?</label>
+              <textarea id="message" placeholder="Tell us about your niche, audience, or campaign idea"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary">
+              Send (copy & email to linkupagency12@gmail.com)
+            </button>
+          </form>
+        </div>
+
+        <div class="contact-meta">
+          <p><strong>Direct email</strong></p>
+          <p style="margin-bottom:0.6rem;">
+            📩 <strong>linkupagency12@gmail.com</strong>
+          </p>
+          <p>
+            When you email us, include:
+          </p>
+          <ul class="list" style="margin-top:0.4rem;">
+            <li><span>•</span> Whether you’re a creator or a brand.</li>
+            <li><span>•</span> Your social handle or website.</li>
+            <li><span>•</span> Your niche + what you’d like to work on.</li>
+          </ul>
+          <p style="margin-top:0.7rem;">
+            We’ll review your info and respond with next steps and potential matches.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> LinkUp Agency. All rights reserved.
+</footer>
+
+<script>
+  // set year automatically
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
